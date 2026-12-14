@@ -638,7 +638,7 @@
     <h2 id="kerst-heading">Openingstijden tijdens de feestdagen</h2>
     <p>We zijn van 23 t/m 27 december van 16:00 - 22:00 geopend.<br>
       Op 31 december zijn we gesloten, 1 januari zijn we weer gewoon geopend.</p>
-    <a href="Website-De-Dames_5_images/Kerstmenu2026.pdf" target="_blank" rel="noopener">Bekijk het kerstmenu 2026 (PDF)</a>
+    <a href="Website-De-Dames_5_images/Kerstmenu2026.pdf" target="_blank" rel="noopener" class="kerst-menu-link" id="kerst-notice-link" hidden>Bekijk het kerstmenu 2026 (PDF)</a>
   </aside>
   <a href="#contact" class="btn-primary" aria-label="Reserveer een tafel bij restaurant Balk — Eetcafé De Dames">Reserveer een tafel</a>
 
@@ -805,17 +805,21 @@
 <script>
   (function() {
     var notice = document.getElementById('Kerst2026');
+    var noticeLink = document.getElementById('kerst-notice-link');
     var menuLink = document.getElementById('kerst-menu-link');
-    var christmasEnd = Date.parse('2027-01-01T00:01:00+01:00');
+    var menuEnd = Date.parse('2026-12-28T00:01:00+01:00');
+    var noticeEnd = Date.parse('2027-01-01T00:01:00+01:00');
     var timer;
 
     function updateChristmas() {
       clearTimeout(timer);
       var now = Date.now();
-      notice.hidden = now >= christmasEnd;
-      menuLink.hidden = now >= christmasEnd;
-      if (now < christmasEnd) {
-        timer = setTimeout(updateChristmas, Math.min(christmasEnd - now, 2147483647));
+      notice.hidden = now >= noticeEnd;
+      noticeLink.hidden = now >= menuEnd;
+      menuLink.hidden = now >= menuEnd;
+      var nextEnd = now < menuEnd ? menuEnd : noticeEnd;
+      if (now < nextEnd) {
+        timer = setTimeout(updateChristmas, Math.min(nextEnd - now, 2147483647));
       }
     }
 
