@@ -256,6 +256,27 @@
       letter-spacing: 0.04em;
       margin-bottom: 44px;
     }
+    .kerst-notice {
+      width: min(100%, 760px);
+      margin: -20px auto 32px;
+      padding: 24px;
+      color: var(--light-tan);
+      background: var(--dark-brown);
+      border: 2px solid var(--warm-tan);
+      border-radius: 6px;
+      line-height: 1.6;
+    }
+    .kerst-notice h2 {
+      font-family: 'Playfair Display', serif;
+      color: var(--warm-tan);
+      margin-bottom: 12px;
+    }
+    .kerst-notice a {
+      display: inline-block;
+      color: var(--light-tan);
+      margin-top: 12px;
+    }
+    .kerst-notice[hidden], .kerst-menu-link[hidden] { display: none; }
     .btn-primary {
       display: inline-block;
       background: var(--dark-brown);
@@ -613,6 +634,12 @@
 
   <!-- hero-sub: ondersteunende zoekwoorden verwerkt -->
   <p class="hero-sub">Koffie &amp; gebak &middot; Lunch &middot; Borrel &middot; Diner</p>
+  <aside id="Kerst2026" class="kerst-notice" aria-labelledby="kerst-heading" hidden>
+    <h2 id="kerst-heading">Openingstijden tijdens de feestdagen</h2>
+    <p>We zijn van 23 t/m 27 december van 16:00 - 22:00 geopend.<br>
+      Op 31 december zijn we gesloten, 1 januari zijn we weer gewoon geopend.</p>
+    <a href="Website-De-Dames_5_images/Kerstmenu2026.pdf" target="_blank" rel="noopener">Bekijk het kerstmenu 2026 (PDF)</a>
+  </aside>
   <a href="#contact" class="btn-primary" aria-label="Reserveer een tafel bij restaurant Balk — Eetcafé De Dames">Reserveer een tafel</a>
 
   <div class="hero-gallery" aria-label="Sfeerimpressie restaurant Balk — Eetcafé De Dames">
@@ -674,6 +701,7 @@
     <div class="menu-pdf-links" style="display:flex; gap:24px; flex-wrap:wrap; justify-content:flex-start; margin-top:32px;">
       <a href="Website-De-Dames_5_images/Menukaart.pdf?v=20260814" target="_blank" rel="noopener" class="btn-primary" aria-label="Bekijk de menukaart als PDF">&#128196; Menukaart</a>
       <a href="Website-De-Dames_5_images/Drankenkaart.pdf" target="_blank" rel="noopener" class="btn-primary" aria-label="Bekijk de drankenkaart als PDF">&#128196; Drankenkaart</a>
+      <a href="Website-De-Dames_5_images/Kerstmenu2026.pdf" target="_blank" rel="noopener" class="btn-primary kerst-menu-link" id="kerst-menu-link" aria-label="Bekijk het kerstmenu 2026 als PDF" hidden>&#128196; Kerstmenu 2026</a>
     </div>
 
     <!-- Partijen en private events sectie -->
@@ -775,6 +803,26 @@
 </footer>
 
 <script>
+  (function() {
+    var notice = document.getElementById('Kerst2026');
+    var menuLink = document.getElementById('kerst-menu-link');
+    var christmasEnd = Date.parse('2027-01-01T00:01:00+01:00');
+    var timer;
+
+    function updateChristmas() {
+      clearTimeout(timer);
+      var now = Date.now();
+      notice.hidden = now >= christmasEnd;
+      menuLink.hidden = now >= christmasEnd;
+      if (now < christmasEnd) {
+        timer = setTimeout(updateChristmas, Math.min(christmasEnd - now, 2147483647));
+      }
+    }
+
+    updateChristmas();
+    document.addEventListener('visibilitychange', updateChristmas);
+  }());
+
   function switchTab(name, btn) {
     document.querySelectorAll('.menu-panel').forEach(function(p) { p.classList.remove('active'); });
     document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
